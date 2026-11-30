@@ -2,6 +2,8 @@
 
 *Make an AI-generated CAD assembly explain itself: which parts move, what drives them, and what collides.*
 
+![karakuri: AI が作った CAD の「どう動くのか」と「めり込み」を、人が見て分かる形に](assets/hero.png)
+
 AI（や自分のスクリプト）にロボットや機構の CAD を作らせると、STEP は出てきます。ところが Fusion で開いても、
 
 - 水色のアームや黄色のレールが **何で、どうやって動くのか** 分からない

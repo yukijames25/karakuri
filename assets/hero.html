@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>karakuri hero</title>
+<!-- Source of assets/hero.png. Render: msedge --headless=new --hide-scrollbars --screenshot=hero.png --window-size=1280,640 --force-device-scale-factor=2 hero.html -->
+<style>
+  :root { --paper:#f6f7f9; --ink:#1d2327; --sub:#5f6a70; --line:#d7dce2; --accent:#2b6cb0; --bad:#c63a25; --ok:#2f8f6b; --warn:#b7791f; }
+  html, body { margin:0; width:1280px; height:640px; background:var(--paper); overflow:hidden; font-family:"Noto Sans JP","Yu Gothic UI","Yu Gothic",sans-serif; }
+  .left { position:absolute; left:68px; top:70px; width:560px; }
+  .word { font-size:100px; font-weight:900; color:var(--ink); letter-spacing:-0.03em; line-height:1; display:flex; align-items:flex-end; }
+  .word .m { color:var(--accent); }
+  .word .kanji { margin-left:18px; margin-bottom:12px; font-size:25px; letter-spacing:0.12em; font-weight:700; color:var(--sub); border:2px solid var(--sub); border-radius:6px; padding:4px 8px 5px 11px; line-height:1; }
+  .tag { margin-top:30px; font-size:31px; font-weight:900; color:var(--ink); line-height:1.45; }
+  .tag .m { color:var(--accent); }
+  .sub { margin-top:14px; font-size:16.5px; color:var(--sub); line-height:1.7; }
+  .chips { position:absolute; left:68px; bottom:60px; display:flex; gap:10px; flex-wrap:wrap; width:560px; }
+  .chip { font-size:15px; font-weight:800; border:2px solid var(--ink); border-radius:999px; padding:5px 14px; background:#fff; }
+  .card { position:absolute; right:56px; top:58px; width:560px; height:524px; box-sizing:border-box; background:#fff; border:3px solid var(--ink); border-radius:16px; box-shadow:10px 10px 0 var(--line); overflow:hidden; }
+  .card h3 { margin:16px 22px 0; font-size:16px; color:var(--sub); font-weight:700; }
+  svg { position:absolute; left:0; top:40px; }
+  text { font-family:"Noto Sans JP","Yu Gothic UI","Yu Gothic",sans-serif; }
+  .list { position:absolute; left:22px; right:22px; bottom:16px; font-size:15px; line-height:1.75; color:var(--ink); }
+  .list div { white-space:nowrap; }
+  .b { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:8px; vertical-align:0; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="word">kara<span class="m">kuri</span><span class="kanji">からくり</span></div>
+    <div class="tag">AI が作った CAD の<br><span class="m">「どう動くのか」</span>と<span class="m">「めり込み」</span>を、<br>人が見て分かる形に。</div>
+    <div class="sub">姿勢違いの STEP を比べて関節を推定し、<br>モーター → 歯車 → ラックのつながりと、めり込みを点検します。</div>
+  </div>
+  <div class="chips"><span class="chip">関節を自動で推定</span><span class="chip">駆動と案内を点検</span><span class="chip">めり込みを体積で</span><span class="chip">伸びる箱を発見</span><span class="chip">ブラウザで 3D</span></div>
+  <div class="card">
+    <h3>モックの台車アーム — <b style="color:var(--ink)">関節 4・問題 2・めり込み 7</b></h3>
+    <svg width="560" height="330" viewBox="0 0 560 330">
+      <!-- 床とレール -->
+      <polygon points="40,270 340,300 520,240 220,212" fill="#e9ecef" stroke="#adb5bd" stroke-width="2"/>
+      <line x1="70" y1="258" x2="470" y2="226" stroke="#495057" stroke-width="9" stroke-linecap="round"/>
+      <line x1="110" y1="280" x2="510" y2="246" stroke="#495057" stroke-width="9" stroke-linecap="round"/>
+      <line x1="90" y1="268" x2="490" y2="236" stroke="#e0b000" stroke-width="5" stroke-dasharray="4 3"/>
+      <!-- 台車 -->
+      <polygon points="190,252 300,262 340,236 232,228" fill="#f0a04b" stroke="#1d2327" stroke-width="2.5"/>
+      <!-- 柱とリフト -->
+      <rect x="248" y="108" width="16" height="132" fill="#6c757d" stroke="#1d2327" stroke-width="2"/>
+      <rect x="266" y="92" width="14" height="130" fill="#69b36f" stroke="#1d2327" stroke-width="2"/>
+      <rect x="216" y="196" width="30" height="34" fill="#5b8fd6" stroke="#1d2327" stroke-width="2"/>
+      <!-- 腕 -->
+      <rect x="252" y="70" width="42" height="34" fill="#5b8fd6" stroke="#1d2327" stroke-width="2"/>
+      <g transform="rotate(-14 273 87)"><rect x="273" y="80" width="150" height="14" fill="#f0a04b" stroke="#1d2327" stroke-width="2"/></g>
+      <g transform="rotate(32 418 52)"><rect x="418" y="46" width="96" height="12" fill="#f0a04b" stroke="#1d2327" stroke-width="2"/></g>
+      <!-- 柱（当たる）-->
+      <rect x="452" y="60" width="14" height="180" fill="#6c757d" stroke="#1d2327" stroke-width="2"/>
+      <circle cx="460" cy="102" r="13" fill="rgba(198,58,37,.85)"/>
+      <!-- 注釈 -->
+      <g font-size="14" font-weight="700">
+        <line x1="380" y1="252" x2="420" y2="300" stroke="#2f8f6b" stroke-width="2"/><text x="330" y="318" fill="#2f8f6b">✓ モーター→ピニオン→ラック</text>
+        <line x1="272" y1="160" x2="150" y2="150" stroke="#c63a25" stroke-width="2"/><text x="20" y="146" fill="#c63a25">✗ リフトを動かす</text><text x="20" y="164" fill="#c63a25">ねじ・ラックがない</text>
+        <line x1="418" y1="52" x2="380" y2="22" stroke="#c63a25" stroke-width="2"/><text x="250" y="18" fill="#c63a25">✗ ひじの軸にモーターなし</text>
+        <line x1="466" y1="102" x2="500" y2="140" stroke="#c63a25" stroke-width="2"/><text x="470" y="158" fill="#c63a25">めり込み</text>
+        <path d="M 300 36 A 26 26 0 0 1 320 60" fill="none" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#ar)"/>
+        <line x1="296" y1="226" x2="296" y2="196" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#ar)"/>
+        <line x1="150" y1="214" x2="196" y2="210" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#ar)"/>
+      </g>
+      <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2b6cb0"/></marker></defs>
+    </svg>
+    <div class="list">
+      <div><span class="b" style="background:var(--ok)"></span>台車 ← 車体: X に 0 / 60 / −50 mm　案内 OK・駆動 OK</div>
+      <div><span class="b" style="background:var(--bad)"></span>リフト ← 台車: Z に 0 / 30 / 60 mm　<b>駆動がない</b></div>
+      <div><span class="b" style="background:var(--bad)"></span>前腕 ← 上腕: Y 軸 0 / 30 / 70°　<b>軸の上にモーターなし</b></div>
+      <div><span class="b" style="background:var(--warn)"></span>蛇腹カバー: 姿勢で長さが変わる（実物は伸びない）</div>
+    </div>
+  </div>
+</body>
+</html>
