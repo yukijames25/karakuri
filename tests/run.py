@@ -16,7 +16,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "examples"))
 
 from karakuri.kinematics import axis_angle, kabsch, register, rodrigues  # noqa: E402
 from karakuri.mech import gap, line_hits_box, role  # noqa: E402
-from karakuri.report import run  # noqa: E402
+from karakuri.report import classify, run  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 
 passed = failed = 0
 
@@ -43,6 +44,14 @@ b = a @ r.T + np.array([5, -3, 2])
 t("05 Kabsch で 37° の回転を戻せる", round(axis_angle(kabsch(a, b)[0])[1], 3), 37.0)
 t("06 点の並びが違っても重ねられる（ICP）", register(a, b[::-1].copy()) is not None, True)
 t("07 形が違えば重ならない", register(a, b * 1.1), None)
+
+# 貫通かどうか：棒（4×4×60 mm）の断面がまるごと相手の中にあるときだけ「貫通」
+_rod = {"ROD_M4_X": {"bbox": (0, 0, 0, 4, 4, 60)}, "BOARD_CASE": {"bbox": (0, 0, 0, 90, 60, 30)}}
+_c = lambda bb: SimpleNamespace(a="BOARD_CASE", b="ROD_M4_X", bbox=bb, depth=min(bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]))
+t("07b 板を突き抜ける棒は貫通、側面にかすってめり込む棒は固定どうし",
+  [classify(_c((0, 0, 10, 4, 4, 15)), {"BOARD_CASE": 0, "ROD_M4_X": 0}, _rod),
+   classify(_c((0, 0, 10, 2, 4, 35)), {"BOARD_CASE": 0, "ROD_M4_X": 0}, _rod)],
+  ["through", "fixed"])
 
 # --- モック一式 ---
 mock = os.path.join(HERE, "..", "examples", "mock")
