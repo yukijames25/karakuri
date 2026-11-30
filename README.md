@@ -60,7 +60,7 @@ python -m karakuri しまう=stow.step 伸ばす=reach.step 置く=place.step -o
 ## テスト
 
 ```bash
-python tests/run.py   # 29 件。モックに入れた正解と不具合をすべて見つけるか
+python tests/run.py   # 30 件。モックに入れた正解と不具合をすべて見つけるか
 ```
 
 期待値は `examples/make_mock.py` の設計（どこを正しく作り、どこに不具合を入れたか）から決めています。
