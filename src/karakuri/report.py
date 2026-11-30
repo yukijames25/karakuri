@@ -26,23 +26,20 @@ ORDER = ["moving", "fixed", "same", "through"]
 
 
 def slender(name, info):
-    if role(name) == "shaft" or re.search(r"ROD|PIN|SCREW|BOLT|SHAFT|AXLE|STUD", name.upper()):
-        return True
-    e = np.array(info[name]["bbox"][3:]) - np.array(info[name]["bbox"][:3])
-    e = np.sort(e)
-    return e[2] >= 5 * e[1] and e[1] <= 8
+    """名前が軸・ねじ・ピンの部品（形だけで決めると、細い柱やレールを誤って含めるため）。"""
+    return role(name) == "shaft" or bool(re.search(r"(^|_)(ROD|PIN|SCREW|BOLT|SHAFT|AXLE|STUD)", name.upper()))
 
 
 def classify(c, part_body, info):
     a, b = c.a, c.b
+    ba, bb = part_body.get(a), part_body.get(b)
+    if ba is None or bb is None or ba != bb:
+        return "moving"           # 相対的に動く組は、軸でも「動く部品どうし」として扱う
     for s in (a, b):
         if s in info and slender(s, info):
             e = np.sort(np.array(info[s]["bbox"][3:]) - np.array(info[s]["bbox"][:3]))
             if c.depth <= e[1] + 0.5:
                 return "through"
-    ba, bb = part_body.get(a), part_body.get(b)
-    if ba is None or bb is None or ba != bb:
-        return "moving"
     return "fixed" if ba == 0 else "same"
 
 

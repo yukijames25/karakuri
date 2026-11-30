@@ -33,6 +33,10 @@ def vertices(shape, samples=8) -> np.ndarray:
         p = BRep_Tool.Pnt_s(TopoDS.Vertex(exp.Current()))
         pts.append((p.X(), p.Y(), p.Z()))
         exp.Next()
+    # 頂点が十分ある形はそれだけで向きが決まる。曲線の辺の点は姿勢によって取れる位置がずれることがあるので、
+    # 頂点が少ない形（円柱など）にだけ足す。
+    if len(np.unique(np.round(np.asarray(pts, dtype=float), 6), axis=0)) >= 8:
+        return np.asarray(pts, dtype=float)
     exp = TopExp_Explorer(shape, TopAbs_EDGE)
     while exp.More():
         c = BRepAdaptor_Curve(TopoDS.Edge(exp.Current()))
@@ -180,6 +184,12 @@ def _extent(v):
     return np.ptp(v, axis=0)
 
 
+def _pca_extent(v):
+    c = v - v.mean(axis=0)
+    _, _, vt = np.linalg.svd(c, full_matrices=False)
+    return np.sort(np.ptp(c @ vt.T, axis=0))
+
+
 def part_motions(pose_names, pose_parts: list[dict[str, np.ndarray]]):
     base = pose_parts[0]
     motions, deforms = {}, []
@@ -201,7 +211,7 @@ def part_motions(pose_names, pose_parts: list[dict[str, np.ndarray]]):
                 if err <= MATCH_TOL:
                     fit = (r, t)
             if fit is None:
-                reg = register(v0, v)
+                reg = register(v0, v) or register(v0, v, sample=2000, iters=60)
                 if reg:
                     fit = reg[:2]
             if fit is None:
@@ -211,7 +221,12 @@ def part_motions(pose_names, pose_parts: list[dict[str, np.ndarray]]):
         if bad is None:
             motions[name] = ms
         else:
-            e0, e1 = _extent(_dedup(v0)), _extent(_dedup(pose_parts[bad][name]))
+            a0, a1 = _dedup(v0), _dedup(pose_parts[bad][name])
+            # 向きに関係しない大きさ（主軸方向の幅）が同じなら、形は同じで向きだけ違う
+            if len(a0) == len(a1) and np.allclose(_pca_extent(a0), _pca_extent(a1), atol=0.05):
+                deforms.append(Deform(name, "unaligned", f"「{pose_names[0]}」と「{pose_names[bad]}」で形は同じですが、重ね合わせられませんでした（対称に近い形など）。関節の推定から外しています"))
+                continue
+            e0, e1 = _extent(a0), _extent(a1)
             diffs = [f"{'XYZ'[k]} {e0[k]:.1f}→{e1[k]:.1f} mm" for k in range(3) if abs(e0[k] - e1[k]) > 0.05]
             deforms.append(Deform(name, "stretched", f"「{pose_names[0]}」と「{pose_names[bad]}」で形が違います"
                                   + (f"（外形 {', '.join(diffs)}）" if diffs else "（外形は同じで中身が違う）")

@@ -11,7 +11,7 @@ from .kinematics import vertices
 from .load import read_step
 
 
-VERSION = 2   # 頂点の取り方を変えたら上げる
+VERSION = 3   # 頂点の取り方を変えたら上げる
 
 
 def _key(path: str) -> str:
