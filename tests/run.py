@@ -52,6 +52,9 @@ t("07b 板を突き抜ける棒は貫通、側面にかすってめり込む棒�
   [classify(_c((0, 0, 10, 4, 4, 15)), {"BOARD_CASE": 0, "ROD_M4_X": 0}, _rod),
    classify(_c((0, 0, 10, 2, 4, 35)), {"BOARD_CASE": 0, "ROD_M4_X": 0}, _rod)],
   ["through", "fixed"])
+_shaft = {"SHAFT_Z": {"bbox": (0, 0, 0, 8, 8, 60)}, "DISC": {"bbox": (-30, -30, 10, 38, 38, 13)}}
+t("07c 棒より薄い板（φ8 の軸が 3 mm の円盤を貫く）も貫通",
+  classify(SimpleNamespace(a="DISC", b="SHAFT_Z", bbox=(0, 0, 10, 8, 8, 13), depth=3.0), {"DISC": 0, "SHAFT_Z": 0}, _shaft), "through")
 
 # --- モック一式 ---
 mock = os.path.join(HERE, "..", "examples", "mock")

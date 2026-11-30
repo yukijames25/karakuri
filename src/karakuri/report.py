@@ -35,13 +35,16 @@ def classify(c, part_body, info):
     ba, bb = part_body.get(a), part_body.get(b)
     if ba is None or bb is None or ba != bb:
         return "moving"           # 相対的に動く組は、軸でも「動く部品どうし」として扱う
-    o = np.sort(np.array(c.bbox[3:]) - np.array(c.bbox[:3]))      # 共通部分の外形（短い順）
+    o = np.array(c.bbox[3:]) - np.array(c.bbox[:3])               # 共通部分の外形（x, y, z）
     for s in (a, b):
         if s in info and slender(s, info):
-            e = np.sort(np.array(info[s]["bbox"][3:]) - np.array(info[s]["bbox"][:3]))
+            r = np.array(info[s]["bbox"][3:]) - np.array(info[s]["bbox"][:3])
+            e = np.sort(r)
             # 「貫通」は、棒の断面がまるごと相手の中にあるときだけ。
             # 断面の一部しか重ならない（棒が相手の側面にかすってめり込む）のは、置き場所のずれで、穴では直らない。
-            whole_section = o[0] >= 0.8 * e[0] and o[1] >= 0.8 * e[1]
+            # 断面は「棒の長い向き以外の 2 方向」で比べる（並べ替えて比べると、棒より薄い板の厚みを断面と取り違える）。
+            cross = [i for i in range(3) if i != int(np.argmax(r))]
+            whole_section = all(o[i] >= 0.8 * r[i] for i in cross)
             if whole_section and c.depth <= e[1] + 0.5:
                 return "through"
     return "fixed" if ba == 0 else "same"
