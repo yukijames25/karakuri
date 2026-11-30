@@ -1,0 +1,16 @@
+[project]
+name = "karakuri"
+version = "0.1.0"
+description = "Make an AI-generated CAD assembly explain itself: infer joints from posed STEP files, check what drives each joint, and find collisions"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy", "cadquery-ocp"]
+
+[project.scripts]
+karakuri = "karakuri.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+karakuri = ["viewer.html"]

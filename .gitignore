@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.karakuri_cache/
+examples/.cache/
+examples/mock_report.html
+.claude/
+# 手元の STEP（極秘のものを誤って入れないため、examples/mock 以外の STEP は無視）
+*.step
+*.stp
+*.STEP
+!examples/mock/*.step
